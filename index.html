@@ -1,24 +1,83 @@
 <!doctype html>
 <html lang="en">
-
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A small collective of friends making games together.">
-  <title>Hazy Glow Games</title>
-  <link rel="icon" href="data:,">
-</head>
-
-<body style="background-color: black">
-  <canvas id="background" aria-hidden="true"></canvas>
-  <main>
-    <h1>Hazy Glow Games</h1>
-    <p>A small collective of friends making games together.</p>
-    <iframe title="Thorge on itch.io" frameborder="0"
-      src="https://itch.io/embed/5166509?border_width=4&amp;bg_color=242424&amp;link_color=fc5ecb&amp;border_color=00f4ff"
-      width="214" height="173"><a href="https://hazy-glow-games.itch.io/thorge">Thorge by hazy glow games</a></iframe>
-  </main>
-  <script type="module" src="/src/main.ts"></script>
-</body>
-
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#100b24">
+    <meta name="description" content="Play the Hazy Glow Games claw machine. Win a kaji cartridge, slot it into the arcade cabinet and play.">
+    <title>Hazy Glow Games</title>
+    <link rel="icon" href="/assets/images/favicon.png">
+  </head>
+  <body>
+    <main aria-label="Hazy Glow Games">
+      <h1 class="sr-only">Hazy Glow Games</h1>
+      <canvas aria-hidden="true"></canvas>
+      <div id="loading" role="status">Powering on…</div>
+      <div id="controls" hidden>
+        <div id="machine">
+          <button id="glass" aria-label="Aim the claw"></button>
+          <button id="left" aria-label="Move left"></button>
+          <button id="stick" tabindex="-1" aria-label="Drag joystick to aim"></button>
+          <button id="right" aria-label="Move right"></button>
+          <button id="action" aria-label="Drop claw"></button>
+          <button id="slot" aria-label="Prize tray"></button>
+          <button id="place" aria-label="Stick here" hidden></button>
+        </div>
+        <button id="pan" aria-label="Go to arcade cabinet"></button>
+      </div>
+      <nav hidden aria-label="Arcade">
+        <button id="bag" aria-label="My prizes"><span class="icon"></span><span id="count"></span></button>
+        <button id="hand" hidden aria-label="Return cartridge to case">
+          <span id="held"></span><span>In hand</span>
+        </button>
+        <button id="sound" aria-label="Sound" aria-pressed="true"><span class="icon"></span></button>
+        <button id="help" aria-label="How to play"><span class="icon"></span></button>
+      </nav>
+      <div hidden id="editor" role="group" aria-label="Place sticker">
+        <span id="selected"></span><span id="tip"><strong id="sticker-name"></strong>Tap to stick</span>
+        <button id="rotate" aria-label="Rotate sticker">Turn</button>
+        <button id="peel">Peel</button>
+        <button id="cancel" aria-label="Cancel"><span class="icon"></span></button>
+      </div>
+      <div id="carrying" hidden aria-hidden="true"></div>
+      <div class="sr-only" role="status" id="notice"></div>
+    </main>
+    <dialog id="guide" aria-labelledby="guide-heading">
+      <header>
+        <h2 id="guide-heading">How to play</h2>
+        <button class="close" aria-label="Close"><span class="icon"></span></button>
+      </header>
+      <h3>Claw machine</h3>
+      <p>Drag the joystick or tap the glass to aim. Press <strong>Drop</strong> to grab a capsule. Aim for the center of an exposed ball.</p>
+      <h3>Arcade cabinet</h3>
+      <p>Tap a won cartridge in the tray to pick it up. Tap the other machine, then its slot. Or drag the cartridge across and into the slot.</p>
+      <p>Press <strong>Play</strong> to start. Tap the slot to eject. Your case holds every prize you’ve won.</p>
+      <h3>Stickers</h3>
+      <p>Tap a sticker in the tray or case, then tap either machine to place it. Open the case to move or peel it off.</p>
+      <p class="keys"><kbd>←</kbd> <kbd>→</kbd> Aim &nbsp; <kbd>Space</kbd> Drop / play &nbsp; <kbd>C</kbd> Switch<br>
+        <kbd>I</kbd> Tray / slot &nbsp; <kbd>P</kbd> Prizes &nbsp; <kbd>M</kbd> Sound<br>
+        Move a sticker with the arrows. <kbd>R</kbd> turns it, <kbd>Space</kbd> sticks it, and <kbd>Esc</kbd> cancels.</p>
+      <a href="/credits.txt" target="_blank" rel="noopener">Credits</a>
+    </dialog>
+    <dialog id="collection" aria-labelledby="collection-heading">
+      <header>
+        <h2 id="collection-heading">My prizes</h2>
+        <button class="close" aria-label="Close"><span class="icon"></span></button>
+      </header>
+      <h3>Cartridges</h3>
+      <div id="games"></div>
+      <h3>Stickers</h3>
+      <div id="stickers"></div>
+    </dialog>
+    <dialog id="console" aria-labelledby="title">
+      <header>
+        <button aria-label="Exit game and return to cabinet">‹ Cabinet</button>
+        <strong id="title"></strong><span id="playing"></span>
+      </header>
+      <div id="screen"></div>
+      <div id="boot-status" role="status"></div>
+    </dialog>
+    <noscript>The arcade needs JavaScript to play.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>

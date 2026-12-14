@@ -1,43 +1,319 @@
 :root {
   color-scheme: dark;
-  font-family: system-ui, sans-serif;
-  color: #eef4ff;
-  background: #0c101b;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  background: #100b24;
+  color: #fff5eb;
+  -webkit-tap-highlight-color: transparent;
 }
 
-body {
-  margin: 0;
-  min-height: 100svh;
-  isolation: isolate;
+* { box-sizing: border-box }
+body { margin: 0; overscroll-behavior: none }
+main, canvas, #controls, #loading {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-#background {
-  position: fixed;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%);
-  width: 100vmax !important;
-  height: 100vmax !important;
-  filter: brightness(0.25);
-  image-rendering: pixelated;
-  outline: none;
-  z-index: -1;
+canvas { image-rendering: pixelated; pointer-events: none }
+main { touch-action: manipulation }
+main::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(ellipse, transparent 48%, #08061f52 100%);
+}
+
+#loading:not([hidden]) {
+  display: grid;
+  place-items: center;
+  background: #100b24;
+  color: #9afff6;
+}
+
+[hidden] { display: none !important }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+button, a { font: inherit; color: inherit; cursor: pointer }
+button { appearance: none; padding: 0; border: 0; background: transparent }
+button:focus-visible, a:focus-visible { outline: 3px solid #86fff3; outline-offset: 2px }
+#machine { position: absolute; width: 372px; height: 480px; transform-origin: top left }
+#controls button { position: absolute; touch-action: none }
+#controls button:active { outline: none }
+#controls button:disabled { cursor: default }
+#glass { inset: 77px 16px 138px; cursor: crosshair }
+#left, #right, #stick { top: 328px; width: 54px; height: 72px }
+#left { left: 7px }
+#stick { left: 61px; width: 48px !important; cursor: grab }
+#stick:active { cursor: grabbing }
+#right { left: 109px }
+#action { left: 228px; top: 339px; width: 108px; height: 65px }
+#slot { left: 118px; top: 410px; width: 136px; height: 62px }
+#pan { min-width: 44px }
+#pan:focus-visible { outline-offset: -5px }
+nav {
+  position: absolute;
+  z-index: 1;
+  left: max(16px, env(safe-area-inset-left));
+  top: max(14px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  display: flex;
   pointer-events: none;
 }
-
-main {
-  padding: clamp(1.5rem, 6vw, 6rem);
+nav button, .close {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  height: 46px;
+  filter: drop-shadow(0 3px #130b2a) drop-shadow(0 0 3px #100824);
+}
+.icon {
+  width: 32px;
+  height: 32px;
+  display: block;
+  background: url(/assets/images/hud.png) 0 0 / 500% 100%;
+  image-rendering: pixelated;
+}
+#bag { gap: 9px; margin-right: auto; font-size: 18px; font-weight: 800; padding: 0 6px }
+#sound .icon { background-position: 25% 0 }
+#sound[aria-pressed=false] .icon { background-position: 50% 0 }
+#help .icon { background-position: 75% 0 }
+.close { margin: 0 -8px 0 auto }
+.close .icon { background-position: 100% 0 }
+@media (hover: hover) {
+  nav button:hover, .close:hover { transform: translateY(-2px); filter: drop-shadow(0 0 5px #54dffc) }
+}
+dialog {
+  width: min(460px, 92vw);
+  max-height: 90dvh;
+  padding: 0 24px 22px;
+  color: #fbf8ff;
+  background: #161333;
+  border: 3px solid #7976bf;
+  box-shadow: 0 0 0 4px #0c0822, inset 0 -4px #443363, 0 10px 48px #09041f;
+}
+dialog::backdrop { background: #100828c7 }
+dialog p { line-height: 1.55; font-family: system-ui, sans-serif; margin: 0.45em 0 1.1em }
+h2, h3 { text-transform: uppercase; letter-spacing: 0.09em; margin: 0 0 0.55em }
+dialog:not(#console) header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  padding: 6px 0;
+  margin-bottom: 10px;
+  background: #161333;
+  border-bottom: 2px solid #393458;
+}
+h2 { color: #94fff7; font-size: 20px; margin: 0 }
+h3 { font-size: 14px; color: #ff8dbf }
+.keys { color: #bfc9ed; font-size: 13px; margin: 0 0 14px; line-height: 2.3 }
+#guide a { color: #8ff5eb; font-size: 14px; text-underline-offset: 3px }
+kbd { padding: 3px 6px; border: 1px solid #8985c1; box-shadow: 0 2px #655475 }
+@media (max-width: 600px) {
+  nav { left: 8px; right: 8px; top: max(6px, env(safe-area-inset-top)) }
+  #bag { font-size: 16px }
+  .keys { display: none }
 }
 
-h1 {
-  font-size: clamp(2rem, 5vw, 4rem);
-  letter-spacing: -0.04em;
-  margin: 0 0 1rem;
+#place { left: 0; width: 100%; cursor: crosshair }
+#editor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: absolute;
+  top: max(4px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  right: max(12px, env(safe-area-inset-right));
+  pointer-events: none;
+  font-weight: bold;
+  text-shadow: 0 2px 2px #120d2d;
+}
+#tip { color: #fff; margin-right: auto; line-height: 1.35 }
+#sticker-name { display: block; font-size: 0.85em; color: #85ffef }
+#editor button {
+  pointer-events: auto;
+  min-width: 44px;
+  height: 44px;
+  color: #8dffef;
+  text-shadow: 0 2px 2px #0a0823;
+}
+#editor button:hover { color: #ffca88 }
+#peel { color: #ff8fc0 !important }
+#cancel .icon { background-position: 100% 0; margin: auto }
+.sticker, .cartridge {
+  display: block;
+  width: 44px;
+  height: 44px;
+  background: url(/assets/images/stickers.png) 0 0 / 400% 400%;
+  image-rendering: pixelated;
+}
+.cartridge {
+  width: 56px;
+  height: 64px;
+  background: url(/assets/images/carts.png) 0 0 / 400% 100%;
+}
+dialog { scrollbar-color: #4e4773 #191533; overscroll-behavior: contain }
+dialog h3 { margin-bottom: .8em }
+#collection { width: min(510px, 94vw); padding: 0 20px 18px }
+#games, #stickers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+#games { margin: 0 0 22px }
+#games > div, #stickers button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 0 4px;
+  box-shadow: inset 0 0 0 2px #393458, inset 0 4px #0c0825;
+  background: #100e28;
+  color: #a7a4c9;
+  font-size: 12px;
+}
+#games strong { color: #fff; font-size: 13px; margin: 7px 0; text-align: center; display: grid; place-items: center; height: 32px }
+#games button {
+  min-width: 74%;
+  background: #23436b;
+  box-shadow: inset 0 2px #63deeb, inset 0 -3px #182452;
+  min-height: 38px;
+  color: #a4fff2;
+  font-weight: 700;
+  font-size: 15px;
+}
+#games a { padding: 11px 2px; text-underline-offset: 3px; color: #dfd3ff }
+#games button:hover { color: #fff; background: #32628a }
+#games a:hover { color: #fff }
+#games .locked { padding-bottom: 14px }
+.locked .cartridge, #stickers :disabled .sticker { opacity: .58; filter: grayscale(1) }
+#stickers button { gap: 3px; padding: 4px 1px 6px; color: #8ff5eb; font-weight: bold }
+#stickers button:hover:enabled { background: #272754; box-shadow: inset 0 0 0 2px #63deeb }
+#stickers button:disabled { cursor: default; position: relative }
+#stickers button:disabled::before, #stickers button:disabled::after {
+  position: absolute;
+  content: "";
+  right: 8px;
+  top: 11px;
+  width: 9px;
+  height: 7px;
+  background: #757198;
+}
+#stickers button:disabled::before {
+  top: 6px;
+  right: 9px;
+  width: 3px;
+  height: 4px;
+  background: none;
+  border: 2px solid #757198;
+}
+@media (max-width: 450px) {
+  #collection, #guide { padding: 0 12px 16px }
+  #games, #stickers { gap: 6px }
+  #games { grid-template-columns: 1fr 1fr; margin-bottom: 16px }
+  #games > div {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    grid-template-rows: 46px auto auto;
+    padding: 8px 6px 0;
+    justify-items: center;
+    align-content: center;
+  }
+  #games strong { font-size: 13px; line-height: 1.1; margin: 0; height: auto }
+  #games .cartridge { width: 35px; height: 40px }
+  #games button, #games a { grid-column: span 2; min-width: 94%; text-align: center }
+  #games button { min-height: 42px; margin-top: 6px }
+  #games a { padding: 13px 0 }
+  #games .locked { display: flex; padding: 10px 0; gap: 6px }
+  #games .locked strong { padding: 0 4px }
+  #stickers button { min-height: 62px }
+  #stickers button:disabled::after { right: 5px; top: 9px }
+  #stickers button:disabled::before { right: 6px; top: 4px }
+  #editor { gap: 5px; font-size: 13px; left: 6px; right: 6px }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  nav { top: max(2px, env(safe-area-inset-top)); right: max(5px, env(safe-area-inset-right)) }
+  .icon { width: 24px; height: 24px }
+  #editor { top: 0; gap: 6px; font-size: 12px }
+  #bag { align-self: flex-start; font-size: 14px }
 }
 
-p {
-  color: #b8c4da;
-  line-height: 1.6;
-  margin-bottom: 2rem;
+#hand {
+  gap: 8px;
+  margin-right: auto;
+  padding: 0 8px;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #8cfff0;
+  cursor: grab;
+  touch-action: none;
 }
-
-iframe { border: 0; }
+#held .cartridge { width: 35px; height: 40px }
+main:has(#carrying:not([hidden])) #hand { visibility: hidden }
+@media (min-aspect-ratio: 13/10) {
+  #hand { position: absolute; top: 50px; left: 0 }
+}
+@media (max-width: 700px) and (min-aspect-ratio: 13/10) {
+  #hand { flex-direction: column; height: 70px }
+}
+#carrying {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px #09061b) drop-shadow(0 0 5px #54f7ff);
+}
+#slot.lit { outline: 2px solid #8bfff6; box-shadow: 0 0 18px #55e7ff }
+#console {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border: 0;
+  background: #0d0920;
+}
+#console[open] { display: grid; grid-template-rows: auto 1fr }
+#console header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 15px;
+  border-bottom: 2px solid #4c3e82;
+  box-shadow: inset 0 -2px #211b41;
+}
+#console button { min-height: 44px; padding: 0 4px; color: #8afbee; font-weight: 800 }
+#console strong { margin-left: auto; font-size: 14px }
+#playing .cartridge { width: 28px; height: 32px }
+#playing { filter: drop-shadow(0 0 6px #6096dc60) }
+#screen { position: relative; overflow: hidden }
+#screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; display: block }
+#boot-status {
+  position: absolute;
+  inset: 48px 0 0;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  color: #8afffe;
+  background: #0d0920;
+  text-align: center;
+  pointer-events: none;
+}
+@media (max-width: 370px) {
+  #hand { font-size: 11px; gap: 3px; padding: 0 }
+  #games strong { font-size: 12px }
+  #console header { gap: 7px; padding: 0 8px }
+  #console button, #console strong { font-size: 13px }
+}

@@ -1,0 +1,32 @@
+HAZY GLOW GAMES
+
+This arcade runs on kaji.
+
+The cartridges contain Thorge, Mech Survivor, Goro Goro Planet and
+Kōhi Café. The prize art also features the spark from Lost My Spark.
+
+MECH SURVIVOR
+
+Music by @mxrs
+  pacifism • mania3 • net • sphere • star2 • virtual3
+
+THORGE
+
+Music
+  “Varangian” and “Fjall” by Ivan Duch
+  https://ivanduch.com
+  “Fight Them Until We Can't” and “Ironbound” by Zander Noriega
+  https://opengameart.org/content/fight-them-until-we-cant
+  https://opengameart.org/content/arclight-epic-orchestralrock-soundtrack
+  https://davidkbd.itch.io/purgatory-extreme-metal-music-pack
+
+Sound effects and tools
+  https://kenney.nl/
+  https://opengameart.org/content/metal-impact-sounds
+  https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx
+  https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+  https://pro.sfxr.me
+  https://github.com/audacity/audacity
+
+The cartridge editions use lower-bitrate copies of the longer music
+tracks. Thorge's Northlanders readme is included with its audio.

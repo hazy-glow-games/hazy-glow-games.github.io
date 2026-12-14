@@ -4,13 +4,15 @@
   "type": "module",
   "packageManager": "yarn@4.9.2",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
+    "cartridges": "node tools/cartridges.mjs",
+    "dev": "node tools/boot.mjs && vite --host 127.0.0.1",
+    "test": "vite build --ssr test/arcade.mjs --outDir .yarn/tests --logLevel warn && node --test .yarn/tests/arcade.js",
     "typecheck": "tsc --noEmit",
-    "build": "yarn typecheck && vite build",
+    "build": "yarn typecheck && node tools/boot.mjs && vite build",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
-    "@hazy-glow-games/kaji": "0.0.108"
+    "@hazy-glow-games/kaji": "0.0.122"
   },
   "devDependencies": {
     "typescript": "6.0.3",

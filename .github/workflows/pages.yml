@@ -27,6 +27,7 @@ jobs:
         env:
           GH_PACKAGES_AUTH_TOKEN: ${{ secrets.GH_PACKAGES_AUTH_TOKEN }}
       - run: yarn build
+      - run: yarn test
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

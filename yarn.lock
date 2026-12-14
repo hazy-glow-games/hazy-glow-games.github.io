@@ -5,10 +5,13 @@ __metadata:
   version: 8
   cacheKey: 10c0
 
-"@hazy-glow-games/kaji@npm:0.0.108":
-  version: 0.0.108
-  resolution: "@hazy-glow-games/kaji@npm:0.0.108::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40hazy-glow-games%2Fkaji%2F0.0.108%2Fcca8deb082536acdbed6dc836e3683f923eff9a5"
-  checksum: 10c0/3180680257dfd2f5528c8ae1984f3e4f1aa9bcbf103c8ffebfd65cfed9f7650e5dc30afec844ba2493240e6644dab6684033c9c4c48e63bc0e4f199bf0ede240
+"@hazy-glow-games/kaji@npm:0.0.122":
+  version: 0.0.122
+  resolution: "@hazy-glow-games/kaji@npm:0.0.122::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40hazy-glow-games%2Fkaji%2F0.0.122%2Ffced2af11f22890e409f1052a1efb1ee0db27102"
+  peerDependencies:
+    "@supabase/supabase-js": ^2.117.2
+    inkjs: 2.4.0
+  checksum: 10c0/2b64abe736c8aef5507db9662d3799587c482ad21de52fcfe17bd8dd86e0989014e03c8c7f970839ede76d10436cc630add67e84984e8cf0452c20512707cb34
   languageName: node
   linkType: hard
 
@@ -217,7 +220,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "hazy-glow-games-site@workspace:."
   dependencies:
-    "@hazy-glow-games/kaji": "npm:0.0.108"
+    "@hazy-glow-games/kaji": "npm:0.0.122"
     typescript: "npm:6.0.3"
     vite: "npm:^8.3.5"
   languageName: unknown
